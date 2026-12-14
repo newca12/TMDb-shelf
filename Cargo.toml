@@ -1,6 +1,6 @@
 [package]
 name = "tmdb-shelf"
-version = "0.1.4"
+version = "0.1.5"
 authors = ["Olivier ROLAND <newca12@users.noreply.github.com>"]
 description = "Movie collection manager using TMDb API, built with Iced."
 homepage = "https://github.com/newca12/TMDb-shelf"
