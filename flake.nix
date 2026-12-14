@@ -80,6 +80,12 @@
           buildInputs = with pkgs; [
             openssl
             zlib
+            # aws-lc-sys >= 0.42 is forced onto the system library by
+            # nixpkgs' cargoSetupHook (AWS_LC_SYS_USE_SYSTEM=1) and
+            # 0.48 hard-fails if no system AWS-LC is discoverable
+            # via pkg-config; the openssl candidate is rejected
+            # (no openssl/base.h), so aws-lc must be present here.
+            aws-lc
           ] ++ runtimeLibs;
 
           # Tests require internet access (IMDb GraphQL API)
@@ -137,10 +143,16 @@
           buildInputs = with pkgs; [
             openssl
             zlib
+            # aws-lc-sys >= 0.42 is forced onto the system library by
+            # nixpkgs' cargoSetupHook (AWS_LC_SYS_USE_SYSTEM=1) and
+            # 0.48 hard-fails if no system AWS-LC is discoverable
+            # via pkg-config; the openssl candidate is rejected
+            # (no openssl/base.h), so aws-lc must be present here.
+            aws-lc
           ] ++ runtimeLibs;
 
           shellHook = ''
-            export PKG_CONFIG_PATH="${pkgs.openssl.dev}/lib/pkgconfig:${pkgs.zlib.dev}/lib/pkgconfig"
+            export PKG_CONFIG_PATH="${pkgs.openssl.dev}/lib/pkgconfig:${pkgs.zlib.dev}/lib/pkgconfig:${pkgs.aws-lc.dev}/lib/pkgconfig"
             export LD_LIBRARY_PATH="${pkgs.lib.makeLibraryPath runtimeLibs}:$LD_LIBRARY_PATH"
             export RUST_BACKTRACE=1
           '';
