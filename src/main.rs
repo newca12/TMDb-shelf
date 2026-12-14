@@ -11,6 +11,13 @@ mod ui;
 use app::TmdbShelf;
 
 fn main() -> iced::Result {
+    // Surface `log` messages from dependencies (e.g. rfd reporting why
+    // the xdg-desktop-portal file dialog failed and fell back to zenity).
+    let _ = env_logger::Builder::from_env(
+        env_logger::Env::default().default_filter_or("warn"),
+    )
+    .try_init();
+
     let config = match config::load_or_create_config() {
         Ok(c) => c,
         Err(e) => {

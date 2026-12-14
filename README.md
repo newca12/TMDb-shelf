@@ -18,6 +18,7 @@ This is a Rust rewrite of the original [Scala/JavaFX TMDb-shelf][5].
 ### Requirements
 1. Rust 2024 edition
 2. Optional: [mediainfo](https://mediainfo.sourceforge.net/) or [ffprobe](https://ffmpeg.org/) for video file runtime detection
+3. For the file dialog used in runtime detection: an XDG desktop portal (with `libdbus`), or [zenity](https://gitlab.gnome.org/GNOME/zenity) as fallback where no portal session is available (e.g. NixOS on WSL). The Nix package bundles both.
 
 ### API Key
 You will need an API key to The Movie Database to access the API. To obtain a key, follow these steps:

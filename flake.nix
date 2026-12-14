@@ -53,6 +53,12 @@
           mediainfo
           ffmpeg
           xdg-utils
+          # rfd fallback: its xdg-desktop-portal backend needs
+          # graphical-session.target active (hard Requisite since
+          # xdg-desktop-portal 1.22), which never happens without a
+          # desktop session (e.g. NixOS on WSL). When the portal call
+          # fails, rfd falls back to invoking `zenity` from PATH.
+          zenity
         ];
 
         tmdb-shelf = rustPlatform.buildRustPackage {
